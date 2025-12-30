@@ -4,7 +4,7 @@ import com.villenetsystem.ecommerce_backend.auth.application.LoginUseCase;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.Credentials;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.dto.LoginRequest;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.dto.LoginResponse;
-import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.AuthenticatedUser;
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +26,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<String> me(@AuthenticationPrincipal AuthenticatedUser user){
-        return ResponseEntity.ok(user.userId().concat("-Que hay de nuevo perro."));
+        return ResponseEntity.ok(user.getId().concat("-Que hay de nuevo perro."));
     }
 
     @PostMapping("/login")
