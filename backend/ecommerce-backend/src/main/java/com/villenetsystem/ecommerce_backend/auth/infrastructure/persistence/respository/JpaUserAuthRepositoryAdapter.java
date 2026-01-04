@@ -1,7 +1,7 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.persistence.respository;
 
+import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthUser;
 import com.villenetsystem.ecommerce_backend.auth.domain.port.UserAuthRepository;
-import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.AuthUser;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -21,7 +21,17 @@ public class JpaUserAuthRepositoryAdapter implements UserAuthRepository {
                 .map(entity -> new AuthUser(
                         entity.getId(),
                         entity.getEmail(),
-                        entity.getPassword()
+                        entity.getPassword(),
+                        entity.getRoles()
                 ));
+    }
+
+    private AuthUser toDomain(JpaAuthUserEntity entity) {
+        return new AuthUser(
+                entity.getId(),
+                entity.getEmail(),
+                entity.getPassword(),
+                entity.getRoles()
+        );
     }
 }

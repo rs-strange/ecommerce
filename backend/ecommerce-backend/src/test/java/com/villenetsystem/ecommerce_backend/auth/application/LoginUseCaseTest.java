@@ -2,17 +2,17 @@ package com.villenetsystem.ecommerce_backend.auth.application;
 
 import com.villenetsystem.ecommerce_backend.auth.domain.exception.InvalidCredentialsException;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthToken;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthUser;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.Credentials;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
 import com.villenetsystem.ecommerce_backend.auth.domain.port.UserAuthRepository;
-import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.AuthUser;
-import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtProvider;
-import com.villenetsystem.ecommerce_backend.users.domain.port.UserRepository;
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.servlet.support.JstlUtils;
 
 import java.util.Optional;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -24,7 +24,7 @@ public class LoginUseCaseTest {
 
     private UserAuthRepository userAuthRepository;
     private PasswordEncoder passwordEncoder;
-    private TokenService tokenService;
+    private JwtService jwtService;
 
     private LoginUseCase loginUseCase;
 
@@ -32,20 +32,22 @@ public class LoginUseCaseTest {
 
     private static final String PASSWORD = "password";
 
+    private static final Set<Role> roles = Set.of(Role.ROLE_USER);
+
     @BeforeEach
     void setUp(){
         userAuthRepository = mock(UserAuthRepository.class);
         passwordEncoder = mock(PasswordEncoder.class);
-        tokenService = mock(TokenService.class);
+        jwtService = mock(JwtService.class);
 
-        loginUseCase = new LoginUseCase(userAuthRepository, passwordEncoder, tokenService);
+        loginUseCase = new LoginUseCase(userAuthRepository, passwordEncoder, jwtService);
     }
 
     @Test
     void should_return_token_when_credentials_are_valid() {
         Credentials credentials = new Credentials(EMAIL, PASSWORD);
 
-        AuthUser authUser = new AuthUser("user-id-123", EMAIL, "$encoded-password");
+        AuthUser authUser = new AuthUser("user-id-123", EMAIL, "$encoded-password", roles);
 
         given(userAuthRepository.findByEmail(EMAIL))
                 .willReturn(Optional.of(authUser));
@@ -53,8 +55,8 @@ public class LoginUseCaseTest {
         given(passwordEncoder.matches(PASSWORD, "$encoded-password"))
                 .willReturn(Boolean.TRUE);
 
-        given(tokenService.generateToken("user-id-123", EMAIL))
-                .willReturn(new AuthToken("jwt-token"));
+        given(jwtService.generateToken("user-id-123", EMAIL, roles))
+                .willReturn(new AuthToken("jwt-token").value());
 
         AuthToken authToken = loginUseCase.execute(credentials);
 
@@ -83,7 +85,8 @@ public class LoginUseCaseTest {
         AuthUser user = new AuthUser(
                 "user-id-123",
                 "test@test.com",
-                "$encoded-password"
+                "$encoded-password",
+                roles
         );
 
         given(userAuthRepository.findByEmail("test@test.com"))

@@ -1,5 +1,6 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt;
 
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import io.jsonwebtoken.Claims;
@@ -14,6 +15,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -27,7 +32,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        if(authHeader == null && !authHeader.startsWith("Bearer ")) {
+        if(authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request,response);
             return;
         }
@@ -40,8 +45,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String userId = claims.getSubject();
             String email = claims.get("email", String.class);
+            Set<Role> rolesSet = jwtService.extractRoles(token);
 
-            AuthenticatedUser authenticatedUser = new AuthenticatedUser(userId, email);
+            AuthenticatedUser authenticatedUser = new AuthenticatedUser(userId, email, rolesSet);
 
             UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(authenticatedUser, null, authenticatedUser.getAuthorities());
 

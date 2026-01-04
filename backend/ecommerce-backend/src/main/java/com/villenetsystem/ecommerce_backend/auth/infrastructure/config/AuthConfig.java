@@ -1,8 +1,8 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.config;
 
 import com.villenetsystem.ecommerce_backend.auth.application.LoginUseCase;
-import com.villenetsystem.ecommerce_backend.auth.application.TokenService;
 import com.villenetsystem.ecommerce_backend.auth.domain.port.UserAuthRepository;
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,12 +14,12 @@ public class AuthConfig {
     LoginUseCase loginUseCase(
             UserAuthRepository userAuthRepository,
             PasswordEncoder passwordEncoder,
-            TokenService tokenService
+            JwtService jwtService
     ) {
         return new LoginUseCase(
                 userAuthRepository,
                 passwordEncoder,
-                tokenService
+                jwtService
         );
     }
 }
