@@ -4,21 +4,27 @@ import com.villenetsystem.ecommerce_backend.auth.domain.exception.InvalidCredent
 import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthToken;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.Credentials;
 import com.villenetsystem.ecommerce_backend.auth.domain.port.UserAuthRepository;
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class LoginUseCase {
 
     private final UserAuthRepository userAuthRepository;
     private final PasswordEncoder passwordEncoder;
-    private final TokenService tokenService;
+    private final JwtService jwtService;
 
-    public LoginUseCase(UserAuthRepository userAuthRepository, PasswordEncoder passwordEncoder, TokenService tokenService) {
+    public LoginUseCase(
+            UserAuthRepository userAuthRepository,
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService
+    ) {
         this.userAuthRepository = userAuthRepository;
         this.passwordEncoder = passwordEncoder;
-        this.tokenService = tokenService;
+        this.jwtService = jwtService;
     }
 
     public AuthToken execute(Credentials credentials) {
+
         var user = userAuthRepository.findByEmail(credentials.email())
                 .orElseThrow(InvalidCredentialsException::new);
 
@@ -26,7 +32,12 @@ public class LoginUseCase {
             throw new InvalidCredentialsException();
         }
 
-        return tokenService.generateToken(user.id(), user.email());
-    }
+        String token = jwtService.generateToken(
+                user.id(),
+                user.email(),
+                user.roles()
+        );
 
+        return new AuthToken(token);
+    }
 }
