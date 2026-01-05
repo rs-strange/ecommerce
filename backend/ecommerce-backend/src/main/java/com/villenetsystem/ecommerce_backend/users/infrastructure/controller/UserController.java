@@ -1,5 +1,6 @@
 package com.villenetsystem.ecommerce_backend.users.infrastructure.controller;
 
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import com.villenetsystem.ecommerce_backend.users.application.FindUserByIdUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.RegisterUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.infrastructure.controller.dto.RegisterUserRequest;
@@ -9,7 +10,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.Instant;
 
 import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_PATH;
 
@@ -29,6 +35,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<UserResponse> findById(@PathVariable String id){
         logger.info("API findById user called ...");
         UserResponse response = findUserByIdUseCase.execute(id);
@@ -42,4 +49,24 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        delete(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/me")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<UserResponse> getCurrentUser(Authentication authentication){
+        AuthenticatedUser user = (AuthenticatedUser) authentication.getPrincipal();
+
+        return ResponseEntity.ok(
+                new UserResponse(user.getId(), user.getUsername(), "OK", Instant.now().toString())
+        );
+    }
+    /*lo siguiente es :
+    Tests — cómo probar roles (importante)
+🧪 Mock con roles*/
 }
