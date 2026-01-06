@@ -1,6 +1,7 @@
 package com.villenetsystem.ecommerce_backend.users.infrastructure.controller;
 
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
+import com.villenetsystem.ecommerce_backend.users.application.DeleteUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.FindUserByIdUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.RegisterUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.infrastructure.controller.dto.RegisterUserRequest;
@@ -29,9 +30,12 @@ public class UserController {
 
     private final FindUserByIdUseCase findUserByIdUseCase;
 
-    public UserController(RegisterUserUseCase registerUserUseCase, FindUserByIdUseCase findUserByIdUseCase) {
+    private final DeleteUserUseCase deleteUserUseCase;
+
+    public UserController(RegisterUserUseCase registerUserUseCase, FindUserByIdUseCase findUserByIdUseCase, DeleteUserUseCase deleteUserUseCase) {
         this.registerUserUseCase = registerUserUseCase;
         this.findUserByIdUseCase = findUserByIdUseCase;
+        this.deleteUserUseCase = deleteUserUseCase;
     }
 
     @GetMapping("/{id}")
@@ -52,8 +56,8 @@ public class UserController {
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable String id) {
-        delete(id);
-
+        logger.info("API delete user called ...");
+        deleteUserUseCase.execute(id);
         return ResponseEntity.noContent().build();
     }
 
@@ -66,7 +70,4 @@ public class UserController {
                 new UserResponse(user.getId(), user.getUsername(), "OK", Instant.now().toString())
         );
     }
-    /*lo siguiente es :
-    Tests — cómo probar roles (importante)
-🧪 Mock con roles*/
 }
