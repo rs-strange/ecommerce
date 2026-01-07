@@ -1,5 +1,6 @@
 package com.villenetsystem.ecommerce_backend.users.infrastructure.controller;
 
+import com.villenetsystem.ecommerce_backend.users.application.DeleteUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.FindUserByIdUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.RegisterUserUseCase;
 import org.mockito.Mockito;
@@ -18,5 +19,8 @@ public class UserControllerTestConfig {
     public FindUserByIdUseCase findUserByIdUseCase() {
         return Mockito.mock(FindUserByIdUseCase.class);
     }
+
+    @Bean
+    public DeleteUserUseCase deleteUserUseCase(){ return Mockito.mock(DeleteUserUseCase.class); }
 
 }

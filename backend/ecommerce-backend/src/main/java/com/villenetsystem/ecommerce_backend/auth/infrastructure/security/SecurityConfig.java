@@ -3,6 +3,8 @@ package com.villenetsystem.ecommerce_backend.auth.infrastructure.security;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -10,27 +12,43 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.BASE_AUTH_PATH;
+import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
+
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
-    private final JwtAuthenticationFilter jwtFilter;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter) {
-        this.jwtFilter = jwtFilter;
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        return http.csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                        .authorizeHttpRequests(auth -> auth
-                                .requestMatchers("/auth/**").permitAll()
-                                .anyRequest().authenticated()
-                        )
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
-                .build();
+        http.csrf(AbstractHttpConfigurer::disable)
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .authorizeHttpRequests(auth -> auth
+                        /* 🔓 PUBLICOS */
+                        .requestMatchers(HttpMethod.POST, "/api/users" + "/**").permitAll()
+                        .requestMatchers(BASE_AUTH_PATH.concat("/**")).permitAll()
+
+                        /* 🔐 PROTEGIDOS */
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/**")).authenticated()
+                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH.concat("/**")).hasRole("ADMIN")
+
+                        /* 🚫 TODO LO DEMAS */
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
     }
 
 }

@@ -1,16 +1,15 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.persistence.respository;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
+import jakarta.persistence.*;
+
+import java.util.Set;
 
 @Entity
 @Table(name = "auth_users")
 public class JpaAuthUserEntity {
 
     @Id
-    @Column(nullable = false, updatable = false)
     private String id;
 
     @Column(nullable = false, unique = true, length = 150)
@@ -19,12 +18,17 @@ public class JpaAuthUserEntity {
     @Column(nullable = false)
     private String password;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "auth_user_roles", joinColumns = @JoinColumn(name = "user_id"))
+    private Set<Role> roles;
+
     protected JpaAuthUserEntity() {}
 
-    public JpaAuthUserEntity(String id, String email, String password) {
+    public JpaAuthUserEntity(String id, String email, String password, Set<Role> roles) {
         this.id = id;
         this.email = email;
         this.password = password;
+        this.roles = roles;
     }
 
     public String getId() {
@@ -38,4 +42,6 @@ public class JpaAuthUserEntity {
     public String getPassword() {
         return password;
     }
+
+    public Set<Role> getRoles() { return roles; }
 }

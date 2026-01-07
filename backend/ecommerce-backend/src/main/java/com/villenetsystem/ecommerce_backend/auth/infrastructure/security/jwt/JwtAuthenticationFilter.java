@@ -1,5 +1,6 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt;
 
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import io.jsonwebtoken.Claims;
@@ -14,6 +15,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -23,35 +28,46 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
 
-        if(authHeader == null && !authHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request,response);
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
             return;
         }
 
         String token = authHeader.substring(7);
 
-        try{
-
+        try {
             Claims claims = jwtService.parseToken(token);
 
             String userId = claims.getSubject();
             String email = claims.get("email", String.class);
+            Set<Role> roles = jwtService.extractRoles(token);
 
-            AuthenticatedUser authenticatedUser = new AuthenticatedUser(userId, email);
+            AuthenticatedUser authenticatedUser =
+                    new AuthenticatedUser(userId, email, roles);
 
-            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(authenticatedUser, null, authenticatedUser.getAuthorities());
+            UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                            authenticatedUser,
+                            null,
+                            authenticatedUser.getAuthorities()
+                    );
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        }catch (Exception e){
+        } catch (Exception e) {
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
             return;
         }
 
-        filterChain.doFilter(request,response);
+        filterChain.doFilter(request, response);
     }
+
 }
