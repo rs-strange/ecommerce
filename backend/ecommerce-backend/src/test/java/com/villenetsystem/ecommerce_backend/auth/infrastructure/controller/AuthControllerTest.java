@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.AUTH_PATH;
+import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.BASE_AUTH_PATH;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -38,7 +38,7 @@ public class AuthControllerTest {
     @Autowired
     private LoginUseCase loginUseCase;
 
-    private static final String LOGIN_PATH = AUTH_PATH + "/login";
+    private static final String LOGIN_PATH = BASE_AUTH_PATH + "/login";
 
     private static final String EMAIL = "test@Domain.net";
 

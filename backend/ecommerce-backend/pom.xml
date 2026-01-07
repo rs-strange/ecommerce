@@ -85,9 +85,13 @@
 			<version>0.12.5</version>
 			<scope>runtime</scope>
 		</dependency>
-
-
 		<!-- fin Json Web Token -->
+
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
 
 	</dependencies>
 

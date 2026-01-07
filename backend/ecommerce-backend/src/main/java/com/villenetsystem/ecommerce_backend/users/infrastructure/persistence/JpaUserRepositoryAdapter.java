@@ -51,4 +51,14 @@ public class JpaUserRepositoryAdapter implements UserRepository {
                 entity.getCreatedAt()
         );
     }
+
+    @Override
+    public boolean existsById(UserId userId) {
+        return repository.existsById(userId.value());
+    }
+
+    @Override
+    public void deleteById(UserId userId) {
+        repository.deleteById(userId.value());
+    }
 }

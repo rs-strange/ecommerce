@@ -31,6 +31,19 @@ public class FakeUserRepository implements UserRepository {
                 .findFirst();
     }
 
+    @Override
+    public boolean existsById(UserId userId) {
+        return storage.values()
+                .stream()
+                .anyMatch(user -> user.getId().equals(userId));
+    }
+
+    @Override
+    public void deleteById(UserId id) {
+        storage.entrySet()
+                .removeIf(entry -> entry.getValue().getId().equals(id));
+    }
+
     User findByEmail(String email) {
         return storage.get(email);
     }

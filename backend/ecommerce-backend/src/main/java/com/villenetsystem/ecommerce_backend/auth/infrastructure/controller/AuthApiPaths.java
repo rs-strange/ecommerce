@@ -4,7 +4,7 @@ public class AuthApiPaths {
 
     public AuthApiPaths(){}
 
-    public static final String AUTH_PATH = "/api/auth";
+    public static final String BASE_AUTH_PATH = "/api/auth";
 
 
 }
