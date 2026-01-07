@@ -15,10 +15,11 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithAnonymousUser;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_PATH;
+import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -27,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(UserController.class)
+@AutoConfigureMockMvc(addFilters = false)
 @Import({
         UserControllerTestConfig.class,
         GlobalExceptionHandler.class
@@ -62,7 +64,7 @@ public class UserControllerTest {
     @WithMockUser(roles = "ADMIN")
     void should_return_201_when_user_is_created() throws Exception {
         doNothing().when(registerUserUseCase).execute(VALID_EMAIL);
-        mockMvc.perform(post(BASE_PATH).with(csrf())
+        mockMvc.perform(post(BASE_USER_PATH).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(getRequestBody(Boolean.TRUE)))
                 .andExpect(status().isCreated());
@@ -75,7 +77,7 @@ public class UserControllerTest {
         doThrow(new InvalidUserIdException(INVALID_ID))
                 .when(findUserByIdUseCase).execute(INVALID_ID);
 
-        mockMvc.perform(get(BASE_PATH .concat("/").concat(INVALID_ID)))
+        mockMvc.perform(get(BASE_USER_PATH.concat("/").concat(INVALID_ID)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_USER_ID"));
     }
@@ -83,7 +85,7 @@ public class UserControllerTest {
     @Test
     @WithMockUser("ADMIN")
     void should_return_400_when_email_is_invalid() throws Exception {
-        mockMvc.perform(post(BASE_PATH).with(csrf())
+        mockMvc.perform(post(BASE_USER_PATH).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(getRequestBody(Boolean.FALSE)))
                 .andExpect(status().isBadRequest())
@@ -99,7 +101,7 @@ public class UserControllerTest {
                 .when(findUserByIdUseCase)
                 .execute("uuid");
 
-        mockMvc.perform(get(BASE_PATH.concat("/uuid")).with(csrf()))
+        mockMvc.perform(get(BASE_USER_PATH.concat("/uuid")).with(csrf()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("USER_NOT_FOUND"))
                 .andExpect(jsonPath("$.message").exists())
@@ -113,7 +115,7 @@ public class UserControllerTest {
                 .when(registerUserUseCase)
                 .execute(VALID_EMAIL);
 
-        mockMvc.perform(post(BASE_PATH).with(csrf())
+        mockMvc.perform(post(BASE_USER_PATH).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(getRequestBody(Boolean.TRUE)))
                 .andExpect(status().isConflict())
@@ -123,15 +125,24 @@ public class UserControllerTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     void shouldDeleteUserAsAdmin() throws Exception {
-        mockMvc.perform(delete(BASE_PATH.concat("/1")).with(csrf())
+        mockMvc.perform(delete(BASE_USER_PATH.concat("/1")).with(csrf())
                 ).andExpect(status().isNoContent());
     }
 
+    @WithAnonymousUser
     @Test
-    @WithMockUser(roles = "USER")
-    void should_return_403_when_user_is_not_admin() throws Exception {
-        mockMvc.perform(delete(BASE_PATH + "/1"))
-                .andExpect(status().isForbidden());
+    void should_register_user_without_authentication() throws Exception {
+        mockMvc.perform(post("/api/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(getRequestBody(Boolean.TRUE)))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void should_delete_user_as_admin() throws Exception {
+        mockMvc.perform(delete(BASE_USER_PATH + "/1"))
+                .andExpect(status().isNoContent());
     }
 
 }

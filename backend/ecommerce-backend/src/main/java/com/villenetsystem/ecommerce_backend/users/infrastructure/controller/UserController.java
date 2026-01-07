@@ -13,15 +13,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 
-import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_PATH;
+import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 
 @RestController
-@RequestMapping(BASE_PATH)
+@RequestMapping(BASE_USER_PATH)
 public class UserController {
 
     private static final Logger logger = LoggerFactory.getLogger(UserController.class);

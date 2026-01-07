@@ -1,0 +1,10 @@
+security:
+  jwt:
+    secret: super-secret-key-super-secret-key-123456
+    expiration: 86400000
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration

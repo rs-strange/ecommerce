@@ -13,7 +13,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(AuthApiPaths.AUTH_PATH)
+@RequestMapping(AuthApiPaths.BASE_AUTH_PATH)
 public class AuthController {
 
     Logger logger = LoggerFactory.getLogger(AuthController.class);
@@ -38,7 +38,5 @@ public class AuthController {
 
         return ResponseEntity.ok(new LoginResponse(token.value()));
     }
-
-    /* seguir con : Separar endpoints públicos vs protegidos */
 
 }

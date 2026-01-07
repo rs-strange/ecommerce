@@ -3,6 +3,7 @@ package com.villenetsystem.ecommerce_backend.auth.infrastructure.security;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -10,6 +11,9 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.BASE_AUTH_PATH;
+import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 
 @Configuration
 @EnableWebSecurity
@@ -30,7 +34,16 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll()
+                        /* 🔓 PUBLICOS */
+                        .requestMatchers(HttpMethod.POST, "/api/users" + "/**").permitAll()
+                        .requestMatchers(BASE_AUTH_PATH.concat("/**")).permitAll()
+
+                        /* 🔐 PROTEGIDOS */
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/**")).authenticated()
+                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH.concat("/**")).hasRole("ADMIN")
+
+                        /* 🚫 TODO LO DEMAS */
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
