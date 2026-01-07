@@ -6,16 +6,15 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+server:
+  port: 9393
 
 security:
   jwt:
-    secret: super-secret-key-super-secret-key-123456
-    expiration: 86400000
-
-server:
-  port: 9393
+    secret: "my-super-secret-key-my-super-secret-key"
+    expirationMillis: 3600000
