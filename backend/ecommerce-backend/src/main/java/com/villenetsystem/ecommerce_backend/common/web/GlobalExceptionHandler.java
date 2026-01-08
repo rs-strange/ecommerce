@@ -1,6 +1,7 @@
 package com.villenetsystem.ecommerce_backend.common.web;
 
 import com.villenetsystem.ecommerce_backend.auth.domain.exception.InvalidCredentialsException;
+import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
 import com.villenetsystem.ecommerce_backend.users.domain.exception.InvalidUserIdException;
 import com.villenetsystem.ecommerce_backend.users.domain.exception.UserNotFoundException;
 import com.villenetsystem.ecommerce_backend.users.application.constants.ErrorMessages;
@@ -99,5 +100,10 @@ public class GlobalExceptionHandler {
         return ErrorResponse.of("INVALID_CREDENTIALS", "The provided credentials are invalid.");
     }
 
-
+    @ExceptionHandler(ProductNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleProductNotFoundException(ProductNotFoundException ex) {
+        logger.warn(ex.getMessage());
+        return ErrorResponse.of("PRODUCT_NOT_FOUND", ex.getMessage());
+    }
 }

@@ -13,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.BASE_AUTH_PATH;
+import static com.villenetsystem.ecommerce_backend.products.infrastructure.controller.ProductApiPaths.BASE_PRODUCT_PATH;
 import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 
 @Configuration
@@ -42,6 +43,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()
                         .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/**")).authenticated()
                         .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH.concat("/**")).hasRole("ADMIN")
+
+                        .requestMatchers(HttpMethod.POST, BASE_PRODUCT_PATH).hasRole("ADMIN")
 
                         /* 🚫 TODO LO DEMAS */
                         .anyRequest().authenticated()
