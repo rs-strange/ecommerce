@@ -14,6 +14,14 @@ public final class ProductId {
         return new ProductId(UUID.randomUUID().toString());
     }
 
+    public static ProductId from(String value){
+        if(value == null || value.isBlank()){
+            throw new IllegalArgumentException("ProductId value cannot be null or blank");
+        }
+
+        return new ProductId(value);
+    }
+
     public String value() {
         return value;
     }

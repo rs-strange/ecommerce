@@ -36,8 +36,18 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         /* 🔓 PUBLICOS */
-                        .requestMatchers(HttpMethod.POST, "/api/users" + "/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, BASE_USER_PATH + "/**").permitAll()
                         .requestMatchers(BASE_AUTH_PATH.concat("/**")).permitAll()
+
+                        /* 🟢 PRODUCTS */
+                        /* 🔓 PUBLICOS */
+                        .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
+
+                        /* 🔐 PROTEGIDOS */
+                        .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+
 
                         /* 🔐 PROTEGIDOS */
                         .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()

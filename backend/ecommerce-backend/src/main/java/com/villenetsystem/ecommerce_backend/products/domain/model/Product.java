@@ -6,7 +6,7 @@ import java.time.Instant;
 public class Product {
 
     private final ProductId id;
-    private final ProductName name;
+    private ProductName name;
     private ProductPrice price;
     private ProductStock stock;
     private ProductStatus status;
@@ -29,6 +29,37 @@ public class Product {
     public static Product create(String name, BigDecimal price, int stock) {
         return new Product(ProductId.newId(), ProductName.from(name), ProductPrice.from(price), ProductStock.from(stock), ProductStatus.ACTIVE, Instant.now());
     }
+
+    public static Product from(
+            String id,
+            String name,
+            BigDecimal price,
+            int stock,
+            ProductStatus status,
+            Instant createdAt
+    ) {
+        return new Product(
+                ProductId.from(id),
+                ProductName.from(name),
+                ProductPrice.from(price),
+                ProductStock.from(stock),
+                status,
+                createdAt
+        );
+    }
+
+    public void update(
+        ProductName name,
+        ProductPrice price,
+        ProductStock stock,
+        ProductStatus status
+        ){
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+        this.status = status;
+    }
+
 
     /* Behavior */
 

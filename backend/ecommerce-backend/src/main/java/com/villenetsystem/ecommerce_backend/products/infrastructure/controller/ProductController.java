@@ -1,34 +1,52 @@
 package com.villenetsystem.ecommerce_backend.products.infrastructure.controller;
 
 import com.villenetsystem.ecommerce_backend.products.application.CreateProductUseCase;
+import com.villenetsystem.ecommerce_backend.products.application.GetProductByIdUseCase;
+import com.villenetsystem.ecommerce_backend.products.application.GetProductsUseCase;
+import com.villenetsystem.ecommerce_backend.products.application.UpdateProductUseCase;
+import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.CreateProductRequest;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.CreateProductResponse;
+import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.ProductResponse;
+import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.UpdateProductRequest;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+import static com.villenetsystem.ecommerce_backend.products.infrastructure.controller.ProductApiPaths.BASE_PRODUCT_PATH;
 
 @RestController
-@RequestMapping("/api/products")
+@RequestMapping(BASE_PRODUCT_PATH)
 public class ProductController {
+
+    Logger logger = LoggerFactory.getLogger(ProductController.class);
 
     private final CreateProductUseCase createProductUseCase;
 
-    public ProductController(CreateProductUseCase createProductUseCase) {
+    private final GetProductsUseCase getProductsUseCase;
+
+    private final GetProductByIdUseCase getProductByIdUseCase;
+
+    private final UpdateProductUseCase updateProductUseCase;
+
+    public ProductController(CreateProductUseCase createProductUseCase, GetProductsUseCase getProductsUseCase, GetProductByIdUseCase getProductByIdUseCase, UpdateProductUseCase updateProductUseCase) {
         this.createProductUseCase = createProductUseCase;
+        this.getProductsUseCase = getProductsUseCase;
+        this.getProductByIdUseCase = getProductByIdUseCase;
+        this.updateProductUseCase = updateProductUseCase;
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CreateProductResponse> create(
-            @Valid @RequestBody CreateProductRequest request
-    ) {
-        System.out.println("🔥 ProductController.create() INVOCADO");
-
+            @Valid @RequestBody CreateProductRequest request) {
+        logger.info("API create product called ...");
         String id = createProductUseCase.execute(
                 request.name(),
                 request.price(),
@@ -40,4 +58,30 @@ public class ProductController {
                 .body(new CreateProductResponse(id));
     }
 
+    @GetMapping
+    public ResponseEntity<List<ProductResponse>> getAll() {
+        logger.info("API getAll product called ...");
+        List<ProductResponse> response = getProductsUseCase.execute()
+                .stream()
+                .map(ProductResponse::from)
+                .toList();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getById(@PathVariable String id) {
+        logger.info("API getById product called ...");
+        Product product = getProductByIdUseCase.execute(id);
+
+        return ResponseEntity.ok(ProductResponse.from(product));
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> update(@PathVariable String id, @Valid @RequestBody UpdateProductRequest request) {
+        updateProductUseCase.execute(id, request.name(), request.price(), request.stock() , request.status());
+
+        return ResponseEntity.ok().build();
+    }
 }
