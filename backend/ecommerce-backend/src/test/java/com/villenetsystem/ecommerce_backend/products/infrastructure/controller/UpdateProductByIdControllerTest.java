@@ -57,7 +57,7 @@ public class UpdateProductByIdControllerTest {
     UpdateProductUseCase updateProductUseCase;
 
     @MockitoBean
-    private DeleteProductService deleteProductService;
+    private DeleteProductUseCase deleteProductService;
 
     @Test
     @WithMockUser(roles = "ADMIN")

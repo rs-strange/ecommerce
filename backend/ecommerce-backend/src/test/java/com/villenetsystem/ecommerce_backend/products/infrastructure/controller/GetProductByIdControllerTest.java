@@ -53,7 +53,7 @@ public class GetProductByIdControllerTest {
     private UpdateProductUseCase updateProductUseCase;
 
     @MockitoBean
-    private DeleteProductService deleteProductService;
+    private DeleteProductUseCase deleteProductService;
 
     @Test
     void should_return_product_when_exists() throws Exception {
