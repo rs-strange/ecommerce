@@ -4,10 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.SecurityConfig;
 import com.villenetsystem.ecommerce_backend.common.web.GlobalExceptionHandler;
-import com.villenetsystem.ecommerce_backend.products.application.CreateProductUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.GetProductByIdUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.GetProductsUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.UpdateProductUseCase;
+import com.villenetsystem.ecommerce_backend.products.application.*;
+import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductDeletedException;
 import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
 import com.villenetsystem.ecommerce_backend.products.domain.model.ProductStatus;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.UpdateProductRequest;
@@ -57,6 +55,9 @@ public class UpdateProductByIdControllerTest {
 
     @MockitoBean
     UpdateProductUseCase updateProductUseCase;
+
+    @MockitoBean
+    private DeleteProductService deleteProductService;
 
     @Test
     @WithMockUser(roles = "ADMIN")

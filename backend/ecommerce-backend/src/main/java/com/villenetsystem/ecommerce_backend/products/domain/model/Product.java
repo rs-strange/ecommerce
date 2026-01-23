@@ -1,5 +1,8 @@
 package com.villenetsystem.ecommerce_backend.products.domain.model;
 
+import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductDeletedException;
+import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 
@@ -60,6 +63,16 @@ public class Product {
         this.status = status;
     }
 
+    public void validateVisible() {
+        if(this.status == ProductStatus.DELETED) {
+            throw new ProductDeletedException(this.id.value());
+        }
+    }
+
+    public boolean isVisible() {
+        return this.status != ProductStatus.DELETED;
+    }
+
 
     /* Behavior */
 
@@ -78,6 +91,14 @@ public class Product {
     public void deactivate() {
         this.status = ProductStatus.INACTIVE;
     }
+
+    public void delete() {
+        if (this.status == ProductStatus.DELETED) {
+            throw new IllegalArgumentException("Product already deleted.");
+        }
+        this.status = ProductStatus.DELETED;
+    }
+
     /* Getters */
 
     public ProductId getId() {

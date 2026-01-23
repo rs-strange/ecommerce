@@ -14,5 +14,7 @@ public class ErrorMessages {
 
     public static final String PRODUCT_NOT_FOUND = "Product not found with id: ";
 
+    public static final String PRODUCT_DELETED_ERROR = "Product with id : {}, is deleted";
+
     public ErrorMessages(){ /* Class use for Constants */ }
 }

@@ -3,6 +3,7 @@ package com.villenetsystem.ecommerce_backend.products.application;
 import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.domain.model.ProductId;
+import com.villenetsystem.ecommerce_backend.products.domain.model.ProductStatus;
 import com.villenetsystem.ecommerce_backend.products.domain.port.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +19,13 @@ public class GetProductByIdUseCase {
     }
 
     public Product execute(String id){
-        return productRepository.findById(ProductId.from(id))
+        logger.info("Getting product by id : {}", id);
+
+        Product product = productRepository.findById(ProductId.from(id))
                 .orElseThrow(() -> new ProductNotFoundException(id));
+
+        product.validateVisible();
+
+        return product;
     }
 }

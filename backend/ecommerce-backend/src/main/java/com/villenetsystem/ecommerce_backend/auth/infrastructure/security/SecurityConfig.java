@@ -30,38 +30,35 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http.csrf(AbstractHttpConfigurer::disable)
+        http
+                .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
+
                         /* 🔓 PUBLICOS */
                         .requestMatchers(HttpMethod.POST, BASE_USER_PATH + "/**").permitAll()
-                        .requestMatchers(BASE_AUTH_PATH.concat("/**")).permitAll()
-
-                        /* 🟢 PRODUCTS */
-                        /* 🔓 PUBLICOS */
+                        .requestMatchers(BASE_AUTH_PATH + "/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 
-                        /* 🔐 PROTEGIDOS */
+                        /* 🔐 PRODUCTS */
                         .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
 
+                        /* 🔐 USERS */
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/**").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH + "/**").hasRole("ADMIN")
 
-                        /* 🔐 PROTEGIDOS */
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/**")).authenticated()
-                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH.concat("/**")).hasRole("ADMIN")
-
-                        .requestMatchers(HttpMethod.POST, BASE_PRODUCT_PATH).hasRole("ADMIN")
-
-                        /* 🚫 TODO LO DEMAS */
+                        /* 🚫 DEFAULT */
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
+
 
 }

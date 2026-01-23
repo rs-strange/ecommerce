@@ -1,6 +1,7 @@
 package com.villenetsystem.ecommerce_backend.common.web;
 
 import com.villenetsystem.ecommerce_backend.auth.domain.exception.InvalidCredentialsException;
+import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductDeletedException;
 import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
 import com.villenetsystem.ecommerce_backend.users.domain.exception.InvalidUserIdException;
 import com.villenetsystem.ecommerce_backend.users.domain.exception.UserNotFoundException;
@@ -92,8 +93,6 @@ public class GlobalExceptionHandler {
         return ErrorResponse.of("INVALID_USER_ID", ex.getMessage());
     }
 
-
-
     @ExceptionHandler(InvalidCredentialsException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ErrorResponse handleInvalidCredentialsException(InvalidCredentialsException ex) {
@@ -104,6 +103,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handleProductNotFoundException(ProductNotFoundException ex) {
         logger.warn(ex.getMessage());
+        return ErrorResponse.of("PRODUCT_NOT_FOUND", ex.getMessage());
+    }
+
+    @ExceptionHandler(ProductDeletedException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleProductDeleted(ProductDeletedException ex) {
         return ErrorResponse.of("PRODUCT_NOT_FOUND", ex.getMessage());
     }
 }

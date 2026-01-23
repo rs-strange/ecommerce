@@ -1,9 +1,6 @@
 package com.villenetsystem.ecommerce_backend.products.infrastructure.controller;
 
-import com.villenetsystem.ecommerce_backend.products.application.CreateProductUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.GetProductByIdUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.GetProductsUseCase;
-import com.villenetsystem.ecommerce_backend.products.application.UpdateProductUseCase;
+import com.villenetsystem.ecommerce_backend.products.application.*;
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.CreateProductRequest;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.CreateProductResponse;
@@ -35,11 +32,18 @@ public class ProductController {
 
     private final UpdateProductUseCase updateProductUseCase;
 
-    public ProductController(CreateProductUseCase createProductUseCase, GetProductsUseCase getProductsUseCase, GetProductByIdUseCase getProductByIdUseCase, UpdateProductUseCase updateProductUseCase) {
+    private final DeleteProductUseCase deleteProductUseCase;
+
+    public ProductController(CreateProductUseCase createProductUseCase,
+                             GetProductsUseCase getProductsUseCase,
+                             GetProductByIdUseCase getProductByIdUseCase,
+                             UpdateProductUseCase updateProductUseCase,
+                             DeleteProductUseCase deleteProductUseCase) {
         this.createProductUseCase = createProductUseCase;
         this.getProductsUseCase = getProductsUseCase;
         this.getProductByIdUseCase = getProductByIdUseCase;
         this.updateProductUseCase = updateProductUseCase;
+        this.deleteProductUseCase = deleteProductUseCase;
     }
 
     @PostMapping
@@ -59,7 +63,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponse>> getAll() {
+    public ResponseEntity<List<ProductResponse>> getAllActive() {
         logger.info("API getAll product called ...");
         List<ProductResponse> response = getProductsUseCase.execute()
                 .stream()
@@ -83,5 +87,13 @@ public class ProductController {
         updateProductUseCase.execute(id, request.name(), request.price(), request.stock() , request.status());
 
         return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        logger.info("API delete product called ...");
+        deleteProductUseCase.execute(id);
+        return ResponseEntity.noContent().build();
     }
 }

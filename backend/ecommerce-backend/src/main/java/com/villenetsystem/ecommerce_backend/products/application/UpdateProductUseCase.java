@@ -19,9 +19,11 @@ public class UpdateProductUseCase {
     }
 
     public void execute(String id, String name, BigDecimal price, int stock, ProductStatus status) {
-        logger.info("Enter UpdateProductUseCase.execute");
+        logger.info("Updating product : {} ...", name);
         Product product = productRepository.findById(ProductId.from(id))
                 .orElseThrow(() -> new ProductNotFoundException(id));
+
+        product.validateVisible();
 
         product.update(
                 ProductName.from(name),

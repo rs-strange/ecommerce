@@ -2,6 +2,7 @@ package com.villenetsystem.ecommerce_backend.products.domain.port;
 
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.domain.model.ProductId;
+import com.villenetsystem.ecommerce_backend.products.domain.model.ProductStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,9 +13,6 @@ public interface ProductRepository {
 
     Optional<Product> findById(ProductId id);
 
-    List<Product> findAllActive();
+    List<Product> findByStatusNot(ProductStatus status);
 
-    void deleteById(ProductId id);
-
-    List<Product> findAll();
 }
