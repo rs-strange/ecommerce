@@ -28,7 +28,8 @@ public class AuthenticatedUser implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()))
+                .map(Role::name)                 // ROLE_ADMIN
+                .map(SimpleGrantedAuthority::new)
                 .toList();
     }
 

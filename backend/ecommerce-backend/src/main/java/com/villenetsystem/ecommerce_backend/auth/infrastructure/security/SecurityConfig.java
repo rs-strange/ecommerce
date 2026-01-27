@@ -13,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import static com.villenetsystem.ecommerce_backend.auth.infrastructure.controller.AuthApiPaths.BASE_AUTH_PATH;
+import static com.villenetsystem.ecommerce_backend.products.infrastructure.controller.ProductApiPaths.BASE_PRODUCT_PATH;
 import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 
 @Configuration
@@ -29,26 +30,35 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http.csrf(AbstractHttpConfigurer::disable)
+        http
+                .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
+
                         /* 🔓 PUBLICOS */
-                        .requestMatchers(HttpMethod.POST, "/api/users" + "/**").permitAll()
-                        .requestMatchers(BASE_AUTH_PATH.concat("/**")).permitAll()
+                        .requestMatchers(HttpMethod.POST, BASE_USER_PATH + "/**").permitAll()
+                        .requestMatchers(BASE_AUTH_PATH + "/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 
-                        /* 🔐 PROTEGIDOS */
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/me")).authenticated()
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH.concat("/**")).authenticated()
-                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH.concat("/**")).hasRole("ADMIN")
+                        /* 🔐 PRODUCTS */
+                        .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
 
-                        /* 🚫 TODO LO DEMAS */
+                        /* 🔐 USERS */
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/**").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH + "/**").hasRole("ADMIN")
+
+                        /* 🚫 DEFAULT */
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
+
 
 }

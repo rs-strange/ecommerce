@@ -63,6 +63,7 @@ public class UserController {
     @GetMapping("/me")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<UserResponse> getCurrentUser(Authentication authentication){
+        logger.info("API get current user called ...");
         AuthenticatedUser user = (AuthenticatedUser) authentication.getPrincipal();
 
         return ResponseEntity.ok(
