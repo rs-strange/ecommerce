@@ -18,7 +18,6 @@ import static com.villenetsystem.ecommerce_backend.users.infrastructure.controll
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -37,28 +36,22 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
 
-                        /* 🔓 PUBLICOS */
-                        .requestMatchers(HttpMethod.POST, BASE_USER_PATH + "/**").permitAll()
+                        /* 🔓 PUBLIC */
                         .requestMatchers(BASE_AUTH_PATH + "/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, BASE_USER_PATH).permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
 
-                        /* 🔐 PRODUCTS */
+                        /* 🔐 ADMIN */
+                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/products").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
 
-                        /* 🔐 USERS */
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/me").authenticated()
-                        .requestMatchers(HttpMethod.GET, BASE_USER_PATH + "/**").authenticated()
-                        .requestMatchers(HttpMethod.DELETE, BASE_USER_PATH + "/**").hasRole("ADMIN")
-
-                        /* 🚫 DEFAULT */
+                        /* 🔐 AUTHENTICATED */
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
-
-
 }
+

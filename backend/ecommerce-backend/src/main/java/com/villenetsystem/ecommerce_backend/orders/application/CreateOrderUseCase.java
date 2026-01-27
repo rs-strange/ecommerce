@@ -1,9 +1,9 @@
-package com.villenetsystem.ecommerce_backend.Order.application;
+package com.villenetsystem.ecommerce_backend.orders.application;
 
-import com.villenetsystem.ecommerce_backend.Order.application.command.CreateOrderItemCommand;
-import com.villenetsystem.ecommerce_backend.Order.domain.model.Order;
-import com.villenetsystem.ecommerce_backend.Order.domain.model.OrderItem;
-import com.villenetsystem.ecommerce_backend.Order.domain.port.OrderRepository;
+import com.villenetsystem.ecommerce_backend.orders.application.command.CreateOrderItemCommand;
+import com.villenetsystem.ecommerce_backend.orders.domain.model.Order;
+import com.villenetsystem.ecommerce_backend.orders.domain.model.OrderItem;
+import com.villenetsystem.ecommerce_backend.orders.domain.port.OrderRepository;
 import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNotFoundException;
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.domain.model.ProductId;
@@ -11,7 +11,6 @@ import com.villenetsystem.ecommerce_backend.products.domain.port.ProductReposito
 import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service

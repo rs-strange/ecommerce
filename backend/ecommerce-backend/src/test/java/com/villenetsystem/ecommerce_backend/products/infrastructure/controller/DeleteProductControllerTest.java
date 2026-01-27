@@ -3,6 +3,7 @@ package com.villenetsystem.ecommerce_backend.products.infrastructure.controller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.SecurityConfig;
+import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt.JwtAuthenticationFilter;
 import com.villenetsystem.ecommerce_backend.common.web.GlobalExceptionHandler;
 import com.villenetsystem.ecommerce_backend.products.application.*;
 import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductDeletedException;
@@ -10,6 +11,7 @@ import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNot
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 import com.villenetsystem.ecommerce_backend.products.domain.model.ProductStatus;
 import com.villenetsystem.ecommerce_backend.products.domain.port.ProductRepository;
+import com.villenetsystem.ecommerce_backend.products.infrastructure.config.MethodSecurityConfig;
 import com.villenetsystem.ecommerce_backend.products.infrastructure.controller.dto.UpdateProductRequest;
 import io.jsonwebtoken.JwtException;
 import org.junit.jupiter.api.Test;
