@@ -10,6 +10,7 @@ import java.util.Set;
 public class JpaAuthUserEntity {
 
     @Id
+    @Column(length = 36)
     private String id;
 
     @Column(nullable = false, unique = true, length = 150)
@@ -20,6 +21,8 @@ public class JpaAuthUserEntity {
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "auth_user_roles", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "role")
+    @Enumerated(EnumType.STRING)
     private Set<Role> roles;
 
     protected JpaAuthUserEntity() {}

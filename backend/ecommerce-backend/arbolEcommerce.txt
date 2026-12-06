@@ -1,0 +1,200 @@
+.
+├── arbolEcommerce.txt
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── villenetsystem
+    │   │           └── ecommerce_backend
+    │   │               ├── auth
+    │   │               │   ├── application
+    │   │               │   │   └── LoginUseCase.java
+    │   │               │   ├── domain
+    │   │               │   │   ├── exception
+    │   │               │   │   │   ├── ErrorMessages.java
+    │   │               │   │   │   └── InvalidCredentialsException.java
+    │   │               │   │   ├── model
+    │   │               │   │   │   ├── AuthToken.java
+    │   │               │   │   │   ├── AuthUser.java
+    │   │               │   │   │   ├── Credentials.java
+    │   │               │   │   │   └── Role.java
+    │   │               │   │   └── port
+    │   │               │   │       └── UserAuthRepository.java
+    │   │               │   └── infrastructure
+    │   │               │       ├── config
+    │   │               │       │   └── AuthConfig.java
+    │   │               │       ├── controller
+    │   │               │       │   ├── AuthApiPaths.java
+    │   │               │       │   ├── AuthController.java
+    │   │               │       │   └── dto
+    │   │               │       │       ├── LoginRequest.java
+    │   │               │       │       └── LoginResponse.java
+    │   │               │       ├── persistence
+    │   │               │       │   └── respository
+    │   │               │       │       ├── JpaAuthUserEntity.java
+    │   │               │       │       ├── JpaUserAuthRepositoryAdapter.java
+    │   │               │       │       └── SpringDataAuthUserRepository.java
+    │   │               │       └── security
+    │   │               │           ├── config
+    │   │               │           │   └── SecurityBeansConfig.java
+    │   │               │           ├── jwt
+    │   │               │           │   └── JwtAuthenticationFilter.java
+    │   │               │           ├── JwtService.java
+    │   │               │           ├── SecurityConfig.java
+    │   │               │           └── user
+    │   │               │               └── AuthenticatedUser.java
+    │   │               ├── common
+    │   │               │   ├── error
+    │   │               │   │   ├── ApiErrorResponse.java
+    │   │               │   │   └── ErrorResponse.java
+    │   │               │   ├── security
+    │   │               │   │   └── SecurityUser.java
+    │   │               │   └── web
+    │   │               │       └── GlobalExceptionHandler.java
+    │   │               ├── EcommerceBackendApplication.java
+    │   │               ├── Order
+    │   │               │   ├── application
+    │   │               │   │   ├── command
+    │   │               │   │   │   └── CreateOrderItemCommand.java
+    │   │               │   │   └── CreateOrderUseCase.java
+    │   │               │   ├── domain
+    │   │               │   │   ├── model
+    │   │               │   │   │   ├── OrderId.java
+    │   │               │   │   │   ├── OrderItem.java
+    │   │               │   │   │   ├── Order.java
+    │   │               │   │   │   └── OrderStatus.java
+    │   │               │   │   └── port
+    │   │               │   │       └── OrderRepository.java
+    │   │               │   └── infrastructure
+    │   │               │       └── controller
+    │   │               │           ├── dto
+    │   │               │           │   ├── CreateOrderItemRequest.java
+    │   │               │           │   ├── CreateOrderRequest.java
+    │   │               │           │   └── CreateOrderResponse.java
+    │   │               │           └── OrderController.java
+    │   │               ├── products
+    │   │               │   ├── application
+    │   │               │   │   ├── CreateProductUseCase.java
+    │   │               │   │   ├── DeleteProductUseCase.java
+    │   │               │   │   ├── GetProductByIdUseCase.java
+    │   │               │   │   ├── GetProductsUseCase.java
+    │   │               │   │   ├── persistence
+    │   │               │   │   │   └── repository
+    │   │               │   │   │       └── SpringDataProductRepository.java
+    │   │               │   │   └── UpdateProductUseCase.java
+    │   │               │   ├── domain
+    │   │               │   │   ├── exception
+    │   │               │   │   │   ├── ProductDeletedException.java
+    │   │               │   │   │   └── ProductNotFoundException.java
+    │   │               │   │   ├── model
+    │   │               │   │   │   ├── ProductId.java
+    │   │               │   │   │   ├── Product.java
+    │   │               │   │   │   ├── ProductName.java
+    │   │               │   │   │   ├── ProductPrice.java
+    │   │               │   │   │   ├── ProductStatus.java
+    │   │               │   │   │   └── ProductStock.java
+    │   │               │   │   └── port
+    │   │               │   │       └── ProductRepository.java
+    │   │               │   └── infrastructure
+    │   │               │       ├── config
+    │   │               │       │   └── ProductConfig.java
+    │   │               │       ├── controller
+    │   │               │       │   ├── dto
+    │   │               │       │   │   ├── CreateProductRequest.java
+    │   │               │       │   │   ├── CreateProductResponse.java
+    │   │               │       │   │   ├── ProductResponse.java
+    │   │               │       │   │   └── UpdateProductRequest.java
+    │   │               │       │   ├── ProductApiPaths.java
+    │   │               │       │   └── ProductController.java
+    │   │               │       └── persistence
+    │   │               │           ├── entity
+    │   │               │           │   └── ProductEntity.java
+    │   │               │           └── repository
+    │   │               │               └── JpaProductRepository.java
+    │   │               └── users
+    │   │                   ├── application
+    │   │                   │   ├── constants
+    │   │                   │   │   └── ErrorMessages.java
+    │   │                   │   ├── DeleteUserUseCase.java
+    │   │                   │   ├── FindUserByIdUseCase.java
+    │   │                   │   └── RegisterUserUseCase.java
+    │   │                   ├── domain
+    │   │                   │   ├── exception
+    │   │                   │   │   ├── InvalidEmailException.java
+    │   │                   │   │   ├── InvalidUserIdException.java
+    │   │                   │   │   ├── UserAlreadyExistsException.java
+    │   │                   │   │   └── UserNotFoundException.java
+    │   │                   │   ├── model
+    │   │                   │   │   ├── Email.java
+    │   │                   │   │   ├── UserId.java
+    │   │                   │   │   ├── User.java
+    │   │                   │   │   └── UserStatus.java
+    │   │                   │   └── port
+    │   │                   │       └── UserRepository.java
+    │   │                   └── infrastructure
+    │   │                       ├── config
+    │   │                       │   └── UserConfig.java
+    │   │                       ├── controller
+    │   │                       │   ├── dto
+    │   │                       │   │   ├── RegisterUserRequest.java
+    │   │                       │   │   └── UserResponse.java
+    │   │                       │   ├── UserApiPaths.java
+    │   │                       │   └── UserController.java
+    │   │                       └── persistence
+    │   │                           ├── entity
+    │   │                           │   └── UserEntity.java
+    │   │                           ├── JpaUserRepositoryAdapter.java
+    │   │                           └── repository
+    │   │                               └── SpringDataUserRepository.java
+    │   └── resources
+    │       └── application.yaml
+    └── test
+        ├── java
+        │   └── com
+        │       └── villenetsystem
+        │           └── ecommerce_backend
+        │               ├── auth
+        │               │   ├── application
+        │               │   │   └── LoginUseCaseTest.java
+        │               │   └── infrastructure
+        │               │       └── controller
+        │               │           ├── AuthControllerTestConfig.java
+        │               │           └── AuthControllerTest.java
+        │               ├── EcommerceBackendApplicationTests.java
+        │               ├── Order
+        │               │   └── domain
+        │               │       └── model
+        │               │           └── OrderIdTest.java
+        │               ├── products
+        │               │   ├── application
+        │               │   │   ├── CreateProductUseCaseTest.java
+        │               │   │   ├── GetProductByIdUseCaseTest.java
+        │               │   │   ├── GetProductsUseCaseTest.java
+        │               │   │   └── UpdateProductUseCaseTest.java
+        │               │   └── infrastructure
+        │               │       └── controller
+        │               │           ├── DeleteProductControllerTest.java
+        │               │           ├── GetProductByIdControllerTest.java
+        │               │           ├── GetProductControllerTest.java
+        │               │           ├── ProductControllerTest.java
+        │               │           └── UpdateProductByIdControllerTest.java
+        │               └── users
+        │                   ├── application
+        │                   │   ├── FakeUserRepository.java
+        │                   │   └── RegisterUserUseCaseTest.java
+        │                   ├── domain
+        │                   │   ├── EmailTest.java
+        │                   │   └── UserTest.java
+        │                   └── infrastructure
+        │                       └── controller
+        │                           ├── TestSecurityBeansConfig.java
+        │                           ├── UserControllerTestConfig.java
+        │                           ├── UserControllerTest.java
+        │                           └── UserSecurityIntegrationTest.java
+        └── resources
+            └── application.yaml
+
+88 directories, 110 files

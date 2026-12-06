@@ -1,5 +1,6 @@
 package com.villenetsystem.ecommerce_backend.users.infrastructure.config;
 
+import com.villenetsystem.ecommerce_backend.users.application.DeleteUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.FindUserByIdUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.RegisterUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.domain.port.UserRepository;
@@ -18,6 +19,11 @@ public class UserConfig {
     @Bean
     FindUserByIdUseCase findUserByIdUseCase(UserRepository userRepository) {
         return new FindUserByIdUseCase(userRepository);
+    }
+
+    @Bean
+    DeleteUserUseCase deleteUserUseCase(UserRepository userRepository) {
+        return new DeleteUserUseCase(userRepository);
     }
 
     @Bean
