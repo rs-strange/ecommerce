@@ -1,4 +1,4 @@
-package com.villenetsystem.ecommerce_backend.Order.infrastructure.controller.dto;
+package com.villenetsystem.ecommerce_backend.orders.infrastructure.controller.dto;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;

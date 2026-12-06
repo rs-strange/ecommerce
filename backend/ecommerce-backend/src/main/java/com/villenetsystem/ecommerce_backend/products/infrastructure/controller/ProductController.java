@@ -47,7 +47,6 @@ public class ProductController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CreateProductResponse> create(
             @Valid @RequestBody CreateProductRequest request) {
         logger.info("API create product called ...");
@@ -82,7 +81,6 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> update(@PathVariable String id, @Valid @RequestBody UpdateProductRequest request) {
         updateProductUseCase.execute(id, request.name(), request.price(), request.stock() , request.status());
 
@@ -90,7 +88,6 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable String id) {
         logger.info("API delete product called ...");
         deleteProductUseCase.execute(id);

@@ -1,9 +1,9 @@
-package com.villenetsystem.ecommerce_backend.Order.infrastructure.controller;
+package com.villenetsystem.ecommerce_backend.orders.infrastructure.controller;
 
-import com.villenetsystem.ecommerce_backend.Order.application.CreateOrderUseCase;
-import com.villenetsystem.ecommerce_backend.Order.application.command.CreateOrderItemCommand;
-import com.villenetsystem.ecommerce_backend.Order.infrastructure.controller.dto.CreateOrderRequest;
-import com.villenetsystem.ecommerce_backend.Order.infrastructure.controller.dto.CreateOrderResponse;
+import com.villenetsystem.ecommerce_backend.orders.application.CreateOrderUseCase;
+import com.villenetsystem.ecommerce_backend.orders.application.command.CreateOrderItemCommand;
+import com.villenetsystem.ecommerce_backend.orders.infrastructure.controller.dto.CreateOrderRequest;
+import com.villenetsystem.ecommerce_backend.orders.infrastructure.controller.dto.CreateOrderResponse;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import jakarta.validation.Valid;
@@ -29,7 +29,7 @@ public class OrderController {
     }
 
     @PostMapping
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<CreateOrderResponse> create(
         @AuthenticationPrincipal AuthenticatedUser user,
                 @Valid @RequestBody CreateOrderRequest request){

@@ -1,4 +1,4 @@
-package com.villenetsystem.ecommerce_backend.Order.domain.model;
+package com.villenetsystem.ecommerce_backend.orders.domain.model;
 
 import org.junit.jupiter.api.Test;
 
