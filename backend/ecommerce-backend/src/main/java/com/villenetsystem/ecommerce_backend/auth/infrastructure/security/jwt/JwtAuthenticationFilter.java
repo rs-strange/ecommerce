@@ -1,6 +1,6 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.security.jwt;
 
-import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Rol;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.AuthenticatedUser;
 import io.jsonwebtoken.Claims;
@@ -19,7 +19,9 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
+
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -46,14 +48,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
 
         try {
+
             Claims claims = jwtService.parseToken(token);
 
-            String userId = claims.getSubject();
+            UUID userId = UUID.fromString(claims.getSubject());
             String email = claims.get("email", String.class);
-            Set<Role> roles = jwtService.extractRoles(token);
+            Set<Rol> roles = jwtService.extractRoles(claims);
 
-            AuthenticatedUser authenticatedUser =
-                    new AuthenticatedUser(userId, email, roles);
+            AuthenticatedUser authenticatedUser = new AuthenticatedUser(userId, email, roles);
 
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(
@@ -71,5 +73,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
+
+    
 
 }

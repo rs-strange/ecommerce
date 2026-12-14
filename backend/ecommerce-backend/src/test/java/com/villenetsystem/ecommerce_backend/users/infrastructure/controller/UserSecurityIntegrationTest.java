@@ -35,14 +35,14 @@ class UserSecurityIntegrationTest {
     @Autowired
     private MockMvc mockMvc;
 
-    /* 🔒 SOLO mockeamos dependencias, NO el filtro */
+    /* Mock dependencias */
     @MockitoBean
     private JwtService jwtService;
 
     @MockitoBean
     private LoginUseCase loginUseCase;
 
-    /* 🔧 CASOS DE USO */
+    /* CASOS DE USO */
     @MockitoBean
     private RegisterUserUseCase registerUserUseCase;
 

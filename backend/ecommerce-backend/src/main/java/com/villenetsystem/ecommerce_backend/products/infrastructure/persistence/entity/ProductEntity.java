@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Table(name = "products")
@@ -13,9 +14,9 @@ public class ProductEntity {
 
     @Id
     @Column(name = "id", nullable = false, updatable = false)
-    private String id;
+    private UUID id;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 150)
     private String name;
 
     @Column(name = "price", nullable = false, precision = 15, scale = 2)
@@ -31,11 +32,11 @@ public class ProductEntity {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    /* 🔐 JPA necesita constructor vacío */
+    /* JPA necesita constructor vacío */
     protected ProductEntity() {
     }
 
-    /* 🔁 DOMAIN → ENTITY */
+    /* DOMAIN → ENTITY */
     public static ProductEntity from(Product product) {
         ProductEntity entity = new ProductEntity();
         entity.id = product.getId().value();
@@ -51,7 +52,7 @@ public class ProductEntity {
         this.status = status;
     }
 
-    /* 🔁 ENTITY → DOMAIN */
+    /* ENTITY → DOMAIN */
     public Product toDomain() {
         return Product.from(
                 this.id,

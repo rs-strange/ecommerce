@@ -2,12 +2,18 @@ package com.villenetsystem.ecommerce_backend.users.infrastructure.controller.dto
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-public record RegisterUserRequest (
+
+public record RegisterUserRequest(
 
         @NotBlank
         @Email(message = "Invalid email format")
-        String email
-){
+        String email,
 
-}
+        @NotBlank
+        @Size(min = 8, max = 72, message = "Password must contain between 8 and 72 characters")
+        String password
+
+) { }
+

@@ -15,6 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -34,7 +35,7 @@ class GetProductByIdUseCaseTest {
     void should_throw_not_found_when_product_is_deleted() {
 
         Product deletedProduct = Product.from(
-                "1",
+                UUID.fromString("1"),
                 "Laptop",
                 BigDecimal.TEN,
                 5,

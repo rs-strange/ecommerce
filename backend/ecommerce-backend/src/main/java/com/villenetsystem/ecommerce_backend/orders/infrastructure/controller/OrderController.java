@@ -42,8 +42,10 @@ public class OrderController {
                         ))
                         .toList();
 
+                        UserId userId = UserId.from(user.getId());
+
         String orderId = createOrderUseCase.execute(
-                UserId.from(user.getId()),
+                userId,
                 commands
         );
 

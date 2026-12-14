@@ -27,6 +27,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static com.villenetsystem.ecommerce_backend.products.infrastructure.controller.ProductApiPaths.BASE_PRODUCT_PATH;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -127,7 +128,7 @@ public class DeleteProductControllerTest {
     void should_return_only_visible_products() throws Exception {
 
         Product product = Product.from(
-                "1", "Laptop", BigDecimal.TEN, 5, ProductStatus.ACTIVE, Instant.now()
+                UUID.fromString("1"), "Laptop", BigDecimal.TEN, 5, ProductStatus.ACTIVE, Instant.now()
         );
 
         when(getProductsUseCase.execute())

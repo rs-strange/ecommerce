@@ -1,8 +1,11 @@
 package com.villenetsystem.ecommerce_backend.users.application;
 
+import java.util.UUID;
+
 import com.villenetsystem.ecommerce_backend.users.domain.exception.UserNotFoundException;
 import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import com.villenetsystem.ecommerce_backend.users.domain.port.UserRepository;
+
 
 public class DeleteUserUseCase {
 
@@ -12,13 +15,11 @@ public class DeleteUserUseCase {
         this.userRepository = userRepository;
     }
 
-    public void execute(String id){
-        UserId userId = UserId.from(id);
-        if(!userRepository.existsById(userId)){
-            throw new UserNotFoundException(id);
+    public void execute(UserId userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new UserNotFoundException(userId.value().toString());
         }
 
         userRepository.deleteById(userId);
     }
-
 }

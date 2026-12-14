@@ -1,36 +1,29 @@
 package com.villenetsystem.ecommerce_backend.orders.domain.model;
 
 import java.util.UUID;
-
 public class OrderId {
 
-    private final String value;
+    private final UUID value;
 
-    private OrderId(String value) {
+    private OrderId(UUID value) {
         this.value = value;
     }
 
     public static OrderId newId() {
-        return new OrderId(UUID.randomUUID().toString());
+        return new OrderId(UUID.randomUUID());
     }
 
-    public static OrderId from(String value) {
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("OrderId value cannot be null or blank");
-
-        }
-
-        try{
-            UUID.fromString(value);
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Invalid ORderId format.");
+    public static OrderId from(UUID value) {
+        if (value == null) {
+            throw new IllegalArgumentException(
+                    "El valor de OrderId no puede ser null"
+            );
         }
 
         return new OrderId(value);
     }
 
-    public String value() {
+    public UUID value() {
         return value;
     }
-
 }

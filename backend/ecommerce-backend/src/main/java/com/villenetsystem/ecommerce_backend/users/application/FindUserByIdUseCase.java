@@ -1,6 +1,9 @@
 package com.villenetsystem.ecommerce_backend.users.application;
 
 import com.villenetsystem.ecommerce_backend.users.domain.model.User;
+
+import java.util.UUID;
+
 import com.villenetsystem.ecommerce_backend.users.domain.exception.UserNotFoundException;
 import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import com.villenetsystem.ecommerce_backend.users.domain.port.UserRepository;
@@ -14,11 +17,12 @@ public class FindUserByIdUseCase {
         this.userRepository = userRepository;
     }
 
-    public UserResponse execute(String rawId){
+    public UserResponse execute(UUID rawId){
+
         UserId userId = UserId.from(rawId);
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new UserNotFoundException(rawId));
+                .orElseThrow(() -> new UserNotFoundException(rawId.toString()));
 
         return new UserResponse(user.getId().value().toString(),
                 user.getEmail().getValue(),

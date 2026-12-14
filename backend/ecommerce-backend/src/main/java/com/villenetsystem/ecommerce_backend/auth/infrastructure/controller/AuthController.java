@@ -26,7 +26,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<String> me(@AuthenticationPrincipal AuthenticatedUser user){
-        return ResponseEntity.ok(user.getId().concat("-Que hay de nuevo perro."));
+        return ResponseEntity.ok(user.getId().toString().concat("-Que hay de nuevo perro."));
     }
 
     @PostMapping("/login")

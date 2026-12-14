@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public class UpdateProductUseCase {
 
@@ -20,7 +21,10 @@ public class UpdateProductUseCase {
 
     public void execute(String id, String name, BigDecimal price, int stock, ProductStatus status) {
         logger.info("Updating product : {} ...", name);
-        Product product = productRepository.findById(ProductId.from(id))
+
+        ProductId productId = ProductId.from(UUID.fromString(id));
+        
+        Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ProductNotFoundException(id));
 
         product.validateVisible();

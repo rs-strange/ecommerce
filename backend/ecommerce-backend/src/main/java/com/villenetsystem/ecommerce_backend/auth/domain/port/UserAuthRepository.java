@@ -8,4 +8,6 @@ public interface UserAuthRepository {
 
     Optional<AuthUser> findByEmail(String email);
 
+    void save(AuthUser authUser);
+    
 }

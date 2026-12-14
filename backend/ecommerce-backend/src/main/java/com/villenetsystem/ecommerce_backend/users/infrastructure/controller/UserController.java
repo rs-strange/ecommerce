@@ -4,6 +4,7 @@ import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user.Au
 import com.villenetsystem.ecommerce_backend.users.application.DeleteUserUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.FindUserByIdUseCase;
 import com.villenetsystem.ecommerce_backend.users.application.RegisterUserUseCase;
+import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import com.villenetsystem.ecommerce_backend.users.infrastructure.controller.dto.RegisterUserRequest;
 import com.villenetsystem.ecommerce_backend.users.infrastructure.controller.dto.UserResponse;
 import jakarta.validation.Valid;
@@ -16,6 +17,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
+import java.util.UUID;
 
 import static com.villenetsystem.ecommerce_backend.users.infrastructure.controller.UserApiPaths.BASE_USER_PATH;
 
@@ -39,7 +41,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    public ResponseEntity<UserResponse> findById(@PathVariable String id){
+    public ResponseEntity<UserResponse> findById(@PathVariable UUID id){
         logger.info("API findById user called ...");
         UserResponse response = findUserByIdUseCase.execute(id);
         return ResponseEntity.ok(response);
@@ -48,15 +50,18 @@ public class UserController {
     @PostMapping
     public ResponseEntity<Void> create(@Valid @RequestBody RegisterUserRequest request){
         logger.info("API create user called ...");
-        registerUserUseCase.execute(request.email());
+        registerUserUseCase.execute(request.email(), request.password());
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> delete(@PathVariable String id) {
-        logger.info("API delete user called ...");
-        deleteUserUseCase.execute(id);
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+
+        logger.info("API Delete llamada, con ID de usuario: {}", id);
+
+        deleteUserUseCase.execute(UserId.from(id));
+
         return ResponseEntity.noContent().build();
     }
 
@@ -67,7 +72,7 @@ public class UserController {
         AuthenticatedUser user = (AuthenticatedUser) authentication.getPrincipal();
 
         return ResponseEntity.ok(
-                new UserResponse(user.getId(), user.getUsername(), "OK", Instant.now().toString())
+                new UserResponse(user.getId().toString(), user.getUsername(), "OK", Instant.now().toString())
         );
     }
 }

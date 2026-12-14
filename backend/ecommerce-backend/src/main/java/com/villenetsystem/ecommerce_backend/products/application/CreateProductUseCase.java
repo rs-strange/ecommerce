@@ -21,7 +21,7 @@ public class CreateProductUseCase {
         logger.info("Creating product with name: {}, price: {}, stock: {}", name, price, stock);
         Product product = Product.create(name, price, stock);
         productRepository.save(product);
-        return product.getId().value();
+        return product.getId().toString();
     }
 
 }

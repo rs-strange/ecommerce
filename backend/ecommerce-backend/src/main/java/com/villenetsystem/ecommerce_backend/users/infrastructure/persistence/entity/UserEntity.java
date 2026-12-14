@@ -18,8 +18,10 @@ public class UserEntity {
     private String email;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
     private UserStatus status;
 
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     public UUID getId() {
@@ -50,4 +52,10 @@ public class UserEntity {
         this.createdAt = Instant.now();
         return this.createdAt;
     }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    
 }

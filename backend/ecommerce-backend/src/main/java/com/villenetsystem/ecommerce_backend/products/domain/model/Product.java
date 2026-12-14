@@ -5,6 +5,9 @@ import com.villenetsystem.ecommerce_backend.products.domain.exception.ProductNot
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Objects;
+import java.util.UUID;
+
 
 public class Product {
 
@@ -34,7 +37,7 @@ public class Product {
     }
 
     public static Product from(
-            String id,
+            UUID id,
             String name,
             BigDecimal price,
             int stock,
@@ -56,16 +59,18 @@ public class Product {
         ProductPrice price,
         ProductStock stock,
         ProductStatus status
-        ){
-        this.name = name;
-        this.price = price;
-        this.stock = stock;
-        this.status = status;
-    }
+) {
+    this.name = Objects.requireNonNull(name);
+    this.price = Objects.requireNonNull(price);
+    this.stock = Objects.requireNonNull(stock);
+    this.status = Objects.requireNonNull(status);
+}
 
     public void validateVisible() {
-        if(this.status == ProductStatus.DELETED) {
-            throw new ProductDeletedException(this.id.value());
+        
+        System.out.println("Validando si el producto esta activo para su venta ...");
+        if(this.status != ProductStatus.ACTIVE) {
+            throw new ProductDeletedException(this.id.toString());
         }
     }
 

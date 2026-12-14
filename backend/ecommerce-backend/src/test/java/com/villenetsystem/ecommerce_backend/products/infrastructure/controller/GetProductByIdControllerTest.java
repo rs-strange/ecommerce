@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -58,7 +59,7 @@ public class GetProductByIdControllerTest {
     @Test
     void should_return_product_when_exists() throws Exception {
 
-        Product product = Product.from("1", "Teclado", BigDecimal.valueOf(250.00), 55, ProductStatus.ACTIVE, Instant.now());
+        Product product = Product.from(UUID.fromString("1"), "Teclado", BigDecimal.valueOf(250.00), 55, ProductStatus.ACTIVE, Instant.now());
 
         when(getProductByIdUseCase.execute("1"))
                 .thenReturn(product);

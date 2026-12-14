@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+
 @Repository
 public class JpaUserRepositoryAdapter implements UserRepository {
 
@@ -40,6 +41,8 @@ public class JpaUserRepositoryAdapter implements UserRepository {
         entity.setId(user.getId().value());
         entity.setEmail(user.getEmail().getValue());
         entity.setStatus(user.getStatus());
+        entity.setCreatedAt(user.getCreatedAt());
+        
         return entity;
     }
 

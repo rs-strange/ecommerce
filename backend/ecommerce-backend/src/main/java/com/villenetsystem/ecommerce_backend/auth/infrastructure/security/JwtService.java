@@ -1,6 +1,6 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.security;
 
-import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Rol;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -13,7 +13,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
+
 
 @Component
 public class JwtService {
@@ -28,13 +30,13 @@ public class JwtService {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(String userId, String email, Set<Role> roles) {
+    public String generateToken(UUID userId, String email, Set<Rol> roles) {
         return Jwts.builder()
-                .subject(userId)
+                .subject(userId.toString())
                 .claim("email", email)
-                .claim("roles", roles.stream().map(Role::name).toList())
+                .claim("roles", roles.stream().map(Rol::name).toList())
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + expirationMillis + expirationMillis))
+                .expiration(new Date(System.currentTimeMillis() + expirationMillis))
                 .signWith(getSecretKey())
                 .compact();
     }
@@ -47,15 +49,12 @@ public class JwtService {
                 .getPayload();
     }
 
-    public Set<Role> extractRoles(String token) {
+    public Set<Rol> extractRoles(Claims claims) {
+    List<String> roles = claims.get("roles", List.class);
 
-        Claims claims = parseToken(token);
-
-        List<String> roles = claims.get("roles", List.class);
-
-        return roles.stream()
-                .map(Role::valueOf)
-                .collect(Collectors.toSet());
-    }
+    return roles.stream()
+            .map(Rol::valueOf)
+            .collect(Collectors.toSet());
+}
 
 }

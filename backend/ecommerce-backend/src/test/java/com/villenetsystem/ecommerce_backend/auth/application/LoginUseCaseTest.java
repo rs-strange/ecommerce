@@ -4,7 +4,7 @@ import com.villenetsystem.ecommerce_backend.auth.domain.exception.InvalidCredent
 import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthToken;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.AuthUser;
 import com.villenetsystem.ecommerce_backend.auth.domain.model.Credentials;
-import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Rol;
 import com.villenetsystem.ecommerce_backend.auth.domain.port.UserAuthRepository;
 import com.villenetsystem.ecommerce_backend.auth.infrastructure.security.JwtService;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -32,7 +33,7 @@ public class LoginUseCaseTest {
 
     private static final String PASSWORD = "password";
 
-    private static final Set<Role> roles = Set.of(Role.ROLE_USER);
+    private static final Set<Rol> roles = Set.of(Rol.ROLE_USER);
 
     @BeforeEach
     void setUp(){
@@ -47,7 +48,7 @@ public class LoginUseCaseTest {
     void should_return_token_when_credentials_are_valid() {
         Credentials credentials = new Credentials(EMAIL, PASSWORD);
 
-        AuthUser authUser = new AuthUser("user-id-123", EMAIL, "$encoded-password", roles);
+        AuthUser authUser = new AuthUser(null, EMAIL, "$encoded-password", roles);
 
         given(userAuthRepository.findByEmail(EMAIL))
                 .willReturn(Optional.of(authUser));
@@ -55,7 +56,7 @@ public class LoginUseCaseTest {
         given(passwordEncoder.matches(PASSWORD, "$encoded-password"))
                 .willReturn(Boolean.TRUE);
 
-        given(jwtService.generateToken("user-id-123", EMAIL, roles))
+        given(jwtService.generateToken(UUID.fromString("user-id-123"), EMAIL, roles))
                 .willReturn(new AuthToken("jwt-token").value());
 
         AuthToken authToken = loginUseCase.execute(credentials);
@@ -83,7 +84,7 @@ public class LoginUseCaseTest {
                 new Credentials("test@test.com", "wrong");
 
         AuthUser user = new AuthUser(
-                "user-id-123",
+                null,
                 "test@test.com",
                 "$encoded-password",
                 roles

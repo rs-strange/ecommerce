@@ -1,34 +1,38 @@
 package com.villenetsystem.ecommerce_backend.auth.infrastructure.security.user;
 
-import com.villenetsystem.ecommerce_backend.auth.domain.model.Role;
+import com.villenetsystem.ecommerce_backend.auth.domain.model.Rol;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
+
+
 
 public class AuthenticatedUser implements UserDetails {
 
-    private final String id;
+    private final UUID id;
     private final String email;
-    private final Set<Role> roles;
+    private final Set<Rol> roles;
 
-    public AuthenticatedUser(String id, String email, Set<Role> roles) {
-        this.id = id;
+    public AuthenticatedUser(UUID id, String email, Set<Rol> roles) {
+        this.id = Objects.requireNonNull(id);
         this.email = email;
-        this.roles = roles;
+        this.roles = Set.copyOf(roles);
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles.stream()
-                .map(Role::name)                 // ROLE_ADMIN
+                .map(Rol::name)
                 .map(SimpleGrantedAuthority::new)
                 .toList();
     }

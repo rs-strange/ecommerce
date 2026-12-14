@@ -10,19 +10,15 @@ public class UserId {
     private final UUID value;
 
     public UserId(UUID value) {
-        this.value = value;
+        this.value = Objects.requireNonNull(value);
     }
 
     public static UserId newId() {
         return new UserId(UUID.randomUUID());
     }
 
-    public static UserId from(String value){
-        try{
-            return new UserId(UUID.fromString(value));
-        } catch (IllegalArgumentException e){
-            throw new InvalidUserIdException(value);
-        }
+    public static UserId from(UUID value){
+        return new UserId(value);
     }
 
     @Override

@@ -15,13 +15,13 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RegisterUserUseCaseTest {
 
     FakeUserRepository fakeUserRepository = new FakeUserRepository();
-    RegisterUserUseCase useCase = new RegisterUserUseCase(fakeUserRepository);
+    RegisterUserUseCase useCase = null;
     private final String EMAIL = "SamSepiol@ecample.com";
 
     @Test
     void should_register_user_when_email_is_valid() {
 
-        useCase.execute(EMAIL);
+        useCase.execute(EMAIL, "123");
 
         User savedUser = fakeUserRepository.findByEmail(EMAIL);
 
@@ -33,10 +33,10 @@ public class RegisterUserUseCaseTest {
 
     @Test
     void should_throw_exception_when_email_already_exists() {
-        useCase.execute(EMAIL);
+        useCase.execute(EMAIL, "pass");
 
         UserAlreadyExistsException existsException = assertThrows(UserAlreadyExistsException.class,
-                () -> useCase.execute(EMAIL));
+                () -> useCase.execute(EMAIL, "pass"));
 
         assertEquals(USER_ALREADY_EXISTS.concat(EMAIL), existsException.getMessage());
     }

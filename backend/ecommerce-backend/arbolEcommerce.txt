@@ -3,6 +3,7 @@
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
+├── readme.txt
 └── src
     ├── main
     │   ├── java
@@ -11,7 +12,8 @@
     │   │           └── ecommerce_backend
     │   │               ├── auth
     │   │               │   ├── application
-    │   │               │   │   └── LoginUseCase.java
+    │   │               │   │   ├── LoginUseCase.java
+    │   │               │   │   └── RegisterAccountUseCase.java
     │   │               │   ├── domain
     │   │               │   │   ├── exception
     │   │               │   │   │   ├── ErrorMessages.java
@@ -55,7 +57,7 @@
     │   │               │   └── web
     │   │               │       └── GlobalExceptionHandler.java
     │   │               ├── EcommerceBackendApplication.java
-    │   │               ├── Order
+    │   │               ├── orders
     │   │               │   ├── application
     │   │               │   │   ├── command
     │   │               │   │   │   └── CreateOrderItemCommand.java
@@ -150,7 +152,10 @@
     │   │                           └── repository
     │   │                               └── SpringDataUserRepository.java
     │   └── resources
-    │       └── application.yaml
+    │       ├── application.yaml
+    │       └── db
+    │           └── migration
+    │               └── V1__create_initial_schema.sql
     └── test
         ├── java
         │   └── com
@@ -164,7 +169,7 @@
         │               │           ├── AuthControllerTestConfig.java
         │               │           └── AuthControllerTest.java
         │               ├── EcommerceBackendApplicationTests.java
-        │               ├── Order
+        │               ├── orders
         │               │   └── domain
         │               │       └── model
         │               │           └── OrderIdTest.java
@@ -175,6 +180,8 @@
         │               │   │   ├── GetProductsUseCaseTest.java
         │               │   │   └── UpdateProductUseCaseTest.java
         │               │   └── infrastructure
+        │               │       ├── config
+        │               │       │   └── MethodSecurityConfig.java
         │               │       └── controller
         │               │           ├── DeleteProductControllerTest.java
         │               │           ├── GetProductByIdControllerTest.java
@@ -197,4 +204,4 @@
         └── resources
             └── application.yaml
 
-88 directories, 110 files
+91 directories, 114 files

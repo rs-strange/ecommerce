@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
@@ -29,11 +30,11 @@ class GetProductsUseCaseTest {
     void should_return_only_visible_products() {
 
         Product active = Product.from(
-                "1", "Laptop", BigDecimal.TEN, 5, ProductStatus.ACTIVE, Instant.now()
+                UUID.fromString("1"), "Laptop", BigDecimal.TEN, 5, ProductStatus.ACTIVE, Instant.now()
         );
 
         Product deleted = Product.from(
-                "2", "Mouse", BigDecimal.ONE, 10, ProductStatus.DELETED, Instant.now()
+                UUID.fromString("2"), "Mouse", BigDecimal.ONE, 10, ProductStatus.DELETED, Instant.now()
         );
 
         when(productRepository.findByStatusNot(ProductStatus.DELETED))

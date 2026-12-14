@@ -1,28 +1,30 @@
 package com.villenetsystem.ecommerce_backend.products.domain.model;
 
+import java.util.Objects;
 import java.util.UUID;
+
 
 public final class ProductId {
 
-    private final String value;
+    private final UUID value;
 
-    private ProductId(String value) {
+    private ProductId(UUID value) {
         this.value = value;
     }
 
     public static ProductId newId() {
-        return new ProductId(UUID.randomUUID().toString());
+        return new ProductId(UUID.randomUUID());
     }
 
-    public static ProductId from(String value){
-        if(value == null || value.isBlank()){
-            throw new IllegalArgumentException("ProductId value cannot be null or blank");
+    public static ProductId from(UUID value) {
+        if (value == null) {
+            throw new IllegalArgumentException("ProductId cannot be null or blank");
         }
 
         return new ProductId(value);
     }
 
-    public String value() {
+    public UUID value() {
         return value;
     }
 }

@@ -4,6 +4,7 @@ import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collections;
 import java.util.List;
 
 public class Order {
@@ -24,25 +25,33 @@ public class Order {
     ) {
         this.id = id;
         this.userId = userId;
-        this.items = items;
+        
+        this.items = List.copyOf(items);
+        
         this.status = status;
         this.createdAt = createdAt;
-        this.total = calculateTotal(items);
+        this.total = calculateTotal(this.items);
     }
 
     public static Order create(UserId userId, List<OrderItem> items) {
-        if (items.isEmpty()) {
-            throw new IllegalArgumentException("Order must have at least one item");
-        }
+    if (userId == null) {
+        throw new IllegalArgumentException("El usuario es obligatorio");
+    }
 
-        return new Order(
-                OrderId.newId(),
-                userId,
-                items,
-                OrderStatus.CREATED,
-                Instant.now()
+    if (items == null || items.isEmpty()) {
+        throw new IllegalArgumentException(
+                "La orden debe tener por lo menos un item"
         );
     }
+
+    return new Order(
+            OrderId.newId(),
+            userId,
+            items,
+            OrderStatus.CREATED,
+            Instant.now()
+    );
+}
 
     private BigDecimal calculateTotal(List<OrderItem> items) {
         return items.stream()
@@ -61,4 +70,22 @@ public class Order {
     public void confirm() {
         this.status = OrderStatus.CONFIRMED;
     }
+
+    public UserId getUserId() {
+    return userId;
+}
+
+public List<OrderItem> getItems() {
+    return Collections.unmodifiableList(items);
+}
+
+public OrderStatus getStatus() {
+    return status;
+}
+
+public Instant getCreatedAt() {
+    return createdAt;
+}
+
+
 }

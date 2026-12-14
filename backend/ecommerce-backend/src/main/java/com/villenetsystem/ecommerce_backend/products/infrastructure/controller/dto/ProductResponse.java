@@ -3,9 +3,10 @@ package com.villenetsystem.ecommerce_backend.products.infrastructure.controller.
 import com.villenetsystem.ecommerce_backend.products.domain.model.Product;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record ProductResponse(
-        String id,
+        UUID id,
         String name,
         BigDecimal price,
         int stock,

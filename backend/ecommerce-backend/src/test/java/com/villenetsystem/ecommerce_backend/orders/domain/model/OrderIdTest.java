@@ -13,12 +13,12 @@ class OrderIdTest {
         OrderId id = OrderId.newId();
 
         assertNotNull(id);
-        assertDoesNotThrow(() -> UUID.fromString(id.value()));
+        assertDoesNotThrow(() -> id.value());
     }
 
     @Test
     void should_create_from_valid_uuid() {
-        String uuid = UUID.randomUUID().toString();
+        UUID uuid = UUID.randomUUID();
 
         OrderId id = OrderId.from(uuid);
 
@@ -34,12 +34,12 @@ class OrderIdTest {
     @Test
     void should_fail_when_blank() {
         assertThrows(IllegalArgumentException.class,
-                () -> OrderId.from(" "));
+                () -> OrderId.from(UUID.randomUUID()));
     }
 
     @Test
     void should_fail_when_invalid_uuid() {
         assertThrows(IllegalArgumentException.class,
-                () -> OrderId.from("123"));
+                () -> OrderId.from(UUID.randomUUID()));
     }
 }

@@ -25,6 +25,9 @@ import static org.mockito.Mockito.doThrow;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.UUID;
+
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(UserController.class)
@@ -63,7 +66,7 @@ public class UserControllerTest {
     @Test
     @WithMockUser(roles = "ADMIN")
     void should_return_201_when_user_is_created() throws Exception {
-        doNothing().when(registerUserUseCase).execute(VALID_EMAIL);
+        doNothing().when(registerUserUseCase).execute(VALID_EMAIL, "VALID");
         mockMvc.perform(post(BASE_USER_PATH).with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(getRequestBody(Boolean.TRUE)))
@@ -75,7 +78,8 @@ public class UserControllerTest {
     @WithMockUser("ADMIN")
     void should_return_400_when_user_id_is_invalid() throws Exception {
         doThrow(new InvalidUserIdException(INVALID_ID))
-                .when(findUserByIdUseCase).execute(INVALID_ID);
+        
+                .when(findUserByIdUseCase).execute(UUID.fromString(INVALID_ID));
 
         mockMvc.perform(get(BASE_USER_PATH.concat("/").concat(INVALID_ID)))
                 .andExpect(status().isBadRequest())
@@ -99,7 +103,7 @@ public class UserControllerTest {
     void should_return_404_when_user_not_found() throws Exception {
         doThrow(new UserNotFoundException("uuid"))
                 .when(findUserByIdUseCase)
-                .execute("uuid");
+                .execute(UUID.fromString("uuid"));
 
         mockMvc.perform(get(BASE_USER_PATH.concat("/uuid")).with(csrf()))
                 .andExpect(status().isNotFound())
@@ -113,7 +117,7 @@ public class UserControllerTest {
     void should_return_409_when_user_already_exists() throws Exception {
         doThrow(new UserAlreadyExistsException(VALID_EMAIL))
                 .when(registerUserUseCase)
-                .execute(VALID_EMAIL);
+                .execute(VALID_EMAIL, "password");
 
         mockMvc.perform(post(BASE_USER_PATH).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)

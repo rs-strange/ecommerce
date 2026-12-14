@@ -12,6 +12,7 @@ import com.villenetsystem.ecommerce_backend.users.domain.model.UserId;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class CreateOrderUseCase {
@@ -28,17 +29,19 @@ public class CreateOrderUseCase {
 
         List<OrderItem> orderItems = items.stream()
                 .map(item -> {
-                   Product product = productRepository.findById(ProductId.from(item.productId()))
+
+                    ProductId productId = ProductId.from(UUID.fromString(item.productId()));
+
+                   Product product = productRepository.findById(productId)
                             .orElseThrow(() -> new ProductNotFoundException(item.productId()));
 
                    product.validateVisible();
                    product.removeStock(item.quantity());
 
-                   return new OrderItem(
-                           product.getId(),
+                   return new OrderItem(product.getId(),
                            item.quantity(),
                            product.getPrice().value()
-                   );
+                                       );
                 }).toList();
 
         Order order = Order.create(userId, orderItems);
@@ -46,6 +49,6 @@ public class CreateOrderUseCase {
 
         orderRepository.save(order);
 
-        return order.getId().value();
+        return order.getId().value().toString();
     }
 }
